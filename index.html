@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>MIL KAHOOT ANSWERS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">MIL <span>KAHOOT</span> ANSWERS</div>
+      <div class="topbar-tag">QUIZ LOOKUP</div>
+    </header>
+
+    <section class="search-panel">
+      <label class="sr-only" for="quizInput">Kahoot-Link oder Quiz-ID</label>
+      <input id="quizInput" type="text" placeholder="Kahoot-Link oder Quiz-ID einfügen..." autocomplete="off">
+      <button id="enterButton" type="button">ENTER</button>
+      <div id="searchResults" class="search-results" hidden></div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">Füge einen Kahoot-Link oder eine Quiz-ID ein.</div>
+
+    <section class="toolbar">
+      <button id="showButton" class="toggle" type="button" aria-pressed="false">SHOW: OFF</button>
+      <span class="note">Antworten werden erst mit SHOW markiert.</span>
+    </section>
+
+    <section class="questions-section">
+      <button id="questionsHeader" class="section-heading" type="button" aria-expanded="true">
+        <span>ALL QUESTIONS</span>
+        <span id="questionCount">0 QUESTIONS　⌄</span>
+      </button>
+      <div id="questionList" class="question-list">
+        <div class="empty">Noch kein Quiz geladen.</div>
+      </div>
+    </section>
+
+    <footer> MIL KAHOOT ANSWERS <span>·</span> WEB VERSION </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <img id="lightboxImage" alt="Bildvorschau">
+  </div>
+
+  <script src="Kahoot.js"></script>
+</body>
+</html>

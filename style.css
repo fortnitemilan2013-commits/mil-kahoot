@@ -1,0 +1,110 @@
+:root {
+  color-scheme: dark;
+  --bg: #080808;
+  --panel: #101010;
+  --panel-2: #171717;
+  --line: #292929;
+  --muted: #858585;
+  --text: #f4f4f4;
+  --red: #d83a4b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 38px 16px;
+  display: flex; justify-content: center; align-items: flex-start;
+  background: radial-gradient(ellipse at 50% -20%, #282024 0%, #101010 38%, #070707 75%);
+  color: var(--text); font-family: Arial, Helvetica, sans-serif;
+}
+.app {
+  width: min(760px, 100%); min-height: 520px; padding: 22px;
+  background: rgba(12,12,12,.94); border: 1px solid #303030;
+  border-radius: 17px; box-shadow: 0 24px 80px #000b;
+  animation: appear .35s ease both;
+}
+@keyframes appear { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+.topbar { display:flex; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--line); }
+.brand { font-size:15px; font-weight:900; letter-spacing:1.6px; }
+.brand span { color:var(--red); }
+.topbar-tag { color:#777; font-size:9px; letter-spacing:1.5px; font-weight:700; }
+.search-panel { position:relative; display:flex; gap:9px; margin-top:22px; }
+#quizInput {
+  flex:1; min-width:0; height:45px; padding:0 14px; outline:none;
+  color:#fff; background:#171717; border:1px solid #373737; border-radius:8px;
+  font-size:13px; transition:border .2s, box-shadow .2s;
+}
+#quizInput:focus { border-color:#a34a55; box-shadow:0 0 0 3px #d83a4b18; }
+#quizInput::placeholder { color:#707070; }
+#enterButton {
+  width:112px; border:0; border-radius:8px; background:#eee; color:#111;
+  font-size:11px; font-weight:900; letter-spacing:1px; cursor:pointer;
+  transition:transform .18s, background .18s;
+}
+#enterButton:hover { background:#d6d6d6; }
+#enterButton:active { transform:scale(.975); }
+#enterButton:disabled { opacity:.55; cursor:wait; }
+.status { min-height:19px; margin:11px 2px 0; text-align:center; color:#888; font-size:11px; }
+.toolbar { display:flex; align-items:center; gap:12px; margin:15px 0 13px; }
+.toggle {
+  height:34px; min-width:112px; padding:0 13px; color:#ddd;
+  background:#181818; border:1px solid #383838; border-radius:7px;
+  font-size:10px; font-weight:800; letter-spacing:.6px; cursor:pointer;
+  transition:all .2s;
+}
+.toggle[aria-pressed="true"] { color:#fff; border-color:#8f3540; background:#281418; box-shadow:0 0 14px #d83a4b20; }
+.note { color:#777; font-size:10px; }
+.section-heading {
+  width:100%; display:flex; justify-content:space-between; align-items:center;
+  padding:13px 14px; color:#eee; background:#151515; border:1px solid #303030;
+  border-radius:8px; font-size:10px; font-weight:900; letter-spacing:.8px; cursor:pointer;
+}
+#questionCount { color:#858585; font-size:9px; }
+.question-list { display:grid; gap:9px; margin-top:10px; }
+.question-card { overflow:hidden; background:#111; border:1px solid #303030; border-radius:9px; }
+.question-title {
+  width:100%; display:flex; align-items:center; gap:10px; padding:12px;
+  text-align:left; color:#eee; background:transparent; border:0; cursor:pointer;
+}
+.number {
+  flex:0 0 23px; height:23px; display:grid; place-items:center; border-radius:6px;
+  color:#eee; background:#282828; border:1px solid #3b3b3b; font-size:10px;
+}
+.question-label { flex:1; font-size:12px; font-weight:700; line-height:1.45; overflow-wrap:anywhere; }
+.arrow { color:#888; transition:transform .2s; }
+.question-card.open .arrow { transform:rotate(180deg); }
+.question-content { display:none; padding:0 12px 13px; }
+.question-card.open .question-content { display:block; animation:appear .2s ease both; }
+.question-text { margin:0; color:#eee; font-size:12px; line-height:1.5; font-weight:700; }
+.question-image { display:block; max-width:100%; max-height:230px; margin:11px auto 0; object-fit:contain; border:1px solid #333; border-radius:7px; cursor:zoom-in; }
+.answer-heading { margin:15px 0 8px; color:#888; font-size:9px; font-weight:900; letter-spacing:1.2px; }
+.answer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.choice {
+  position:relative; min-width:0; min-height:48px; display:flex; align-items:flex-start; gap:9px;
+  padding:11px 25px 11px 10px; color:#e9e9e9; background:#181818;
+  border:1px solid #343434; border-radius:7px; font-size:11px; line-height:1.45;
+  overflow-wrap:anywhere; transition:border .2s, background .2s, box-shadow .2s;
+}
+.choice-shape { flex:0 0 13px; color:#aaa; font-weight:900; }
+.choice.correct { border-color:#477b52; background:#142018; box-shadow:0 0 13px #4e9b5b20; }
+.choice-mark { position:absolute; top:10px; right:10px; width:7px; height:7px; display:none; border-radius:50%; background:#74c982; box-shadow:0 0 8px #74c98288; }
+.choice.correct .choice-mark { display:block; }
+.choice-image { display:block; max-width:100%; max-height:130px; margin:8px auto 0; object-fit:contain; border-radius:5px; cursor:zoom-in; }
+.empty { padding:28px 12px; text-align:center; color:#777; font-size:11px; border:1px dashed #303030; border-radius:8px; }
+.search-results { position:absolute; top:52px; left:0; right:121px; z-index:5; max-height:230px; overflow:auto; background:#171717; border:1px solid #383838; border-radius:8px; box-shadow:0 14px 35px #000b; }
+.search-item { display:flex; align-items:center; gap:10px; padding:9px; border-bottom:1px solid #2b2b2b; cursor:pointer; font-size:11px; }
+.search-item:hover { background:#242424; }
+.search-item img { width:42px; height:42px; object-fit:cover; border-radius:5px; }
+footer { margin-top:22px; padding-top:13px; border-top:1px solid #252525; text-align:center; color:#626262; font-size:9px; letter-spacing:1.2px; }
+footer span { color:var(--red); padding:0 4px; }
+.lightbox { position:fixed; inset:0; z-index:10; display:flex; justify-content:center; align-items:center; padding:24px; background:#000e; cursor:zoom-out; }
+.lightbox[hidden] { display:none; }
+.lightbox img { max-width:92vw; max-height:88vh; object-fit:contain; border:1px solid #555; border-radius:8px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:560px) {
+  body { padding:12px 8px; }
+  .app { padding:15px; border-radius:12px; }
+  .search-panel { flex-direction:column; }
+  #enterButton { width:100%; height:40px; }
+  .search-results { right:0; top:52px; }
+  .answer-grid { grid-template-columns:1fr; }
+  .topbar-tag { display:none; }
+}
